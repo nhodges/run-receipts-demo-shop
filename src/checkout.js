@@ -7,6 +7,6 @@ export function checkout(lines, code) {
   const percent = promotions.get(code) ?? 0;
   const discount = Math.round(subtotal * percent / 100);
   const merchandise = subtotal - discount;
-  const shipping = merchandise >= freeShippingThreshold ? 0 : standardShipping;
+  const shipping = subtotal >= freeShippingThreshold ? 0 : standardShipping;
   return { subtotal, discount, shipping, total: merchandise + shipping };
 }
